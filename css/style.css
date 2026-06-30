@@ -1,0 +1,472 @@
+/* Al principio del archivo style.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap');
+
+/* ==========================================================================
+   1. VARIABLES – PALETA MARRÓN Y AMARILLO
+   ========================================================================== */
+:root {
+    --color-marron-oscuro: #5D3A1A;    /* Tono profundo para textos y acentos */
+    --color-marron-medio: #8B5A2B;     /* Base principal */
+    --color-marron-claro: #C49A6C;     /* Fondo de tarjetas, detalles */
+    --color-marron-muy-claro: #F0E0D0; /* Fondos suaves */
+    --color-amarillo: #F4C430;         /* Amarillo vibrante para botones y acentos */
+    --color-amarillo-oscuro: #D4A017;  /* Hover de botones */
+    --color-blanco: #FFFFFF;
+    --color-texto: #3E2723;            /* Marrón oscuro para texto */
+    --color-fondo-claro: #FDF8F2;      /* Fondo general */
+    --fuente-principal: 'Roboto Slab', 'Segoe UI', system-ui, sans-serif;
+    --sombra-tarjeta: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Reset y globales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo-claro);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* Contenedores */
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.contenedor-corto {
+    max-width: 650px;
+}
+
+/* ==========================================================================
+   2. ACCESIBILIDAD
+   ========================================================================== */
+a:focus,
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    outline: 3px solid var(--color-amarillo);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. COMPONENTES REUTILIZABLES
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 40px;          /* Más redondeado */
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background-color: var(--color-amarillo);
+    color: var(--color-marron-oscuro);
+    box-shadow: 0 4px 10px rgba(244, 196, 48, 0.3);
+}
+
+.btn-primario:hover {
+    background-color: var(--color-amarillo-oscuro);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(244, 196, 48, 0.4);
+}
+
+.btn-formulario {
+    background-color: var(--color-marron-medio);
+    color: var(--color-blanco);
+    width: 100%;
+    font-size: 16px;
+    border-radius: 40px;
+}
+
+.btn-formulario:hover {
+    background-color: var(--color-marron-oscuro);
+}
+
+.img-responsiva {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   4. CABECERA Y NAVEGACIÓN
+   ========================================================================== */
+.header-principal {
+    background-color: var(--color-blanco);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+.logo {
+    height: 55px;               /* Ajusta según el tamaño real de tu logo */
+    width: auto;
+    display: block;
+}
+
+.menu-navegacion ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.menu-navegacion ul li a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 600;
+    transition: color 0.3s;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.menu-navegacion ul li a:hover {
+    color: var(--color-marron-medio);
+    border-bottom-color: var(--color-amarillo);
+}
+
+/* ==========================================================================
+   5. HERO
+   ========================================================================== */
+.seccion-hero {
+    background: linear-gradient(135deg, #FDF8F2 0%, #F5E6D3 100%);
+    padding: 60px 0;
+}
+
+.grid-hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.contenido-hero,
+.imagen-hero {
+    flex: 1 1 40%;
+    min-width: 280px;
+}
+
+.etiqueta-bienvenida {
+    background-color: var(--color-amarillo);
+    color: var(--color-marron-oscuro);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.contenido-hero h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin: 20px 0 15px;
+    color: var(--color-marron-oscuro);
+}
+
+.contenido-hero p {
+    font-size: 1.2rem;
+    color: #5D4037;
+    margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   6. SERVICIOS – TARJETAS CON IMÁGENES
+   ========================================================================== */
+.seccion-servicios {
+    padding: 40px 0 60px;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.encabezado-seccion h2 {
+    font-size: 2.4rem;
+    color: var(--color-marron-oscuro);
+    margin-bottom: 10px;
+}
+
+.encabezado-seccion p {
+    font-size: 1.1rem;
+    color: #6D4C41;
+}
+
+/* Grid de tarjetas: 3 columnas en desktop, 2 en tablet, 1 en móvil */
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.tarjeta-servicio {
+    background-color: var(--color-blanco);
+    padding: 25px 20p;
+    border-radius: 20px;
+    box-shadow: var(--sombra-tarjeta);
+    text-align: center;
+    border-top: 5px solid var(--color-amarillo);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.icono-servicio {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+/* Contenedor de la imagen dentro de la tarjeta */
+.imagen-tarjeta {
+    width: 100%;
+    height: 180px;              /* Altura fija para uniformidad */
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.img-servicio {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* Recorta la imagen para llenar el contenedor sin deformar */
+    display: block;
+    transition: transform 0.4s;
+}
+
+.tarjeta-servicio:hover .img-servicio {
+    transform: scale(1.05);     /* Efecto zoom al pasar el mouse */
+}
+
+.tarjeta-servicio h3 {
+    margin: 10px 0 8px;
+    color: var(--color-marron-oscuro);
+    font-size: 1.3rem;
+}
+
+.tarjeta-servicio p {
+    color: #5D4037;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.tarjeta-servicio strong {
+    color: var(--color-marron-medio);
+}
+
+/* ==========================================================================
+   7. TABLA DE HORARIOS
+   ========================================================================== */
+.contenedor-tabla {
+    margin-top: 20px;
+}
+
+.contenedor-tabla h3 {
+    font-size: 1.6rem;
+    color: var(--color-marron-oscuro);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.tabla-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-blanco);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.tabla-horarios th,
+.tabla-horarios td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #E8D5C4;
+}
+
+.tabla-horarios th {
+    background-color: var(--color-marron-medio);
+    color: var(--color-blanco);
+    font-weight: 600;
+}
+
+.tabla-horarios tr:last-child td {
+    border-bottom: none;
+}
+
+.celda-destacada {
+    background-color: #FFF3E0;
+    color: var(--color-marron-oscuro);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ==========================================================================
+   8. FORMULARIO DE CONTACTO
+   ========================================================================== */
+.seccion-contacto {
+    background-color: #F5E6D3;
+    padding: 60px 0;
+}
+
+.formulario-contacto {
+    background-color: var(--color-blanco);
+    padding: 40px 45px;
+    border-radius: 24px;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.grupo-formulario {
+    margin-bottom: 22px;
+}
+
+.grupo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-marron-oscuro);
+}
+
+.grupo-formulario input[type="text"],
+.grupo-formulario input[type="email"],
+.grupo-formulario select,
+.grupo-formulario textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #E8D5C4;
+    border-radius: 12px;
+    background-color: #FDF8F2;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.grupo-formulario input:focus,
+.grupo-formulario select:focus,
+.grupo-formulario textarea:focus {
+    border-color: var(--color-amarillo);
+    outline: none;
+}
+
+/* ==========================================================================
+   9. PIE DE PÁGINA
+   ========================================================================== */
+.pie-pagina {
+    background-color: var(--color-marron-oscuro);
+    color: #D7CCC8;
+    padding: 30px 0;
+    font-size: 0.95rem;
+}
+
+.grid-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.credito-desarrollador {
+    text-align: right;
+}
+
+.nombre-junior {
+    color: var(--color-amarillo);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE – adaptación a móviles
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nav-contenedor {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu-navegacion ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .grid-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contenido-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .grid-servicios {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .imagen-tarjeta {
+        height: 150px;
+    }
+
+    .formulario-contacto {
+        padding: 25px;
+    }
+
+    .grid-pie {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .credito-desarrollador {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-servicios {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contenido-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .tabla-horarios th,
+    .tabla-horarios td {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+}
